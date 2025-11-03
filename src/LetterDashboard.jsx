@@ -6,6 +6,7 @@ const LetterDashboard = () => {
   const [selectedReason, setSelectedReason] = useState(null);
   const [showFrames, setShowFrames] = useState(false);
   const [hoveredSentence, setHoveredSentence] = useState(null);
+  const [checkedItems, setCheckedItems] = useState({});
 
   const toggleSection = (section) => {
     if (expandedSection === section) {
@@ -30,7 +31,7 @@ const LetterDashboard = () => {
       title: "Paragraph 1: Introduction",
       wordRange: "40-50 words",
       sentences: "3 sentences",
-      color: "bg-blue-500",
+      color: "bg-gradient-to-r from-blue-500 to-blue-600",
       lightColor: "bg-blue-50 border-blue-200",
       icon: <FileText className="w-5 h-5" />,
       content: {
@@ -69,7 +70,7 @@ const LetterDashboard = () => {
       title: "Paragraph 2: Survey Evidence",
       wordRange: "70-80 words",
       sentences: "4-5 sentences",
-      color: "bg-green-500",
+      color: "bg-gradient-to-r from-green-500 to-green-600",
       lightColor: "bg-green-50 border-green-200",
       icon: <BarChart className="w-5 h-5" />,
       content: {
@@ -116,7 +117,7 @@ const LetterDashboard = () => {
       title: "Paragraph 3: One Strong Supporting Reason",
       wordRange: "70-80 words",
       sentences: "4-5 sentences",
-      color: "bg-orange-500",
+      color: "bg-gradient-to-r from-orange-500 to-orange-600",
       lightColor: "bg-orange-50 border-orange-200",
       icon: <Target className="w-5 h-5" />,
       content: {
@@ -158,7 +159,7 @@ const LetterDashboard = () => {
       title: "Paragraph 4: Conclusion",
       wordRange: "50-60 words",
       sentences: "3 sentences",
-      color: "bg-purple-500",
+      color: "bg-gradient-to-r from-purple-500 to-purple-600",
       lightColor: "bg-purple-50 border-purple-200",
       icon: <Check className="w-5 h-5" />,
       content: {
@@ -225,10 +226,10 @@ const LetterDashboard = () => {
         {/* Left Column - Paragraph Structure */}
         <div className="lg:col-span-2 space-y-4">
           {paragraphs.map((para) => (
-            <div key={para.id} id={`paragraph-${para.id}`} className={`${para.lightColor} border-2 rounded-lg overflow-visible relative`}>
+            <div key={para.id} id={`paragraph-${para.id}`} className={`${para.lightColor} border-2 rounded-lg overflow-visible relative transition-all duration-300 hover:shadow-lg hover:-translate-y-1`}>
               {/* Paragraph Header */}
               <div
-                className={`${para.color} text-white p-4 cursor-pointer flex items-center justify-between`}
+                className={`${para.color} text-white p-4 cursor-pointer flex items-center justify-between transition-all duration-300 hover:shadow-md`}
                 onClick={() => toggleSection(para.id)}
               >
                 <div className="flex items-center gap-3">
@@ -241,12 +242,12 @@ const LetterDashboard = () => {
                     </div>
                   </div>
                 </div>
-                {expandedSection === para.id ? <ChevronUp /> : <ChevronDown />}
+                {expandedSection === para.id ? <ChevronUp className="transition-transform duration-300" /> : <ChevronDown className="transition-transform duration-300" />}
               </div>
 
               {/* Expanded Content */}
               {expandedSection === para.id && (
-                <div className="p-4 space-y-4 overflow-visible relative">
+                <div className="p-4 space-y-4 overflow-visible relative animate-slideDown">
                   <div className="bg-white rounded p-3">
                     <p className="font-semibold text-gray-700 mb-2">📎 Purpose:</p>
                     <p className="text-gray-600">{para.content.purpose}</p>
@@ -280,7 +281,7 @@ const LetterDashboard = () => {
                             </div>
                             {sentence.frame && hoveredSentence === `${para.id}-${sentence.num}` && (
                               <div
-                                className={`absolute z-50 w-96 p-3 bg-gray-900 text-white text-sm rounded-lg shadow-2xl ${
+                                className={`absolute z-50 w-96 p-3 bg-gray-900 text-white text-sm rounded-lg shadow-2xl animate-fadeIn ${
                                   // For sentence 3 and 4, position above
                                   sentenceIdx >= 2
                                     ? 'bottom-full mb-2 left-8'
@@ -372,10 +373,10 @@ const LetterDashboard = () => {
           ))}
 
           {/* Formal Closing */}
-          <div className="bg-teal-50 border-2 border-teal-200 rounded-lg overflow-hidden">
+          <div className="bg-teal-50 border-2 border-teal-200 rounded-lg overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
             {/* Header */}
             <div
-              className="bg-teal-400 text-white p-4 cursor-pointer flex items-center justify-between"
+              className="bg-gradient-to-r from-teal-400 to-teal-500 text-white p-4 cursor-pointer flex items-center justify-between transition-all duration-300 hover:shadow-md"
               onClick={() => toggleSection('closing')}
             >
               <div className="flex items-center gap-3">
@@ -387,11 +388,11 @@ const LetterDashboard = () => {
                   <p className="text-sm opacity-90">(not counted in word count)</p>
                 </div>
               </div>
-              {expandedSection === 'closing' ? <ChevronUp /> : <ChevronDown />}
+              {expandedSection === 'closing' ? <ChevronUp className="transition-transform duration-300" /> : <ChevronDown className="transition-transform duration-300" />}
             </div>
             {/* Content */}
             {expandedSection === 'closing' && (
-              <div className="p-4">
+              <div className="p-4 animate-slideDown">
                 <div className="bg-white rounded p-4 space-y-3">
                   <p className="text-gray-700">Respectfully,</p>
                   <div className="pt-4 pb-2">
@@ -408,7 +409,7 @@ const LetterDashboard = () => {
         {/* Right Column - Tools */}
         <div className="space-y-4">
           {/* Visual Word Guide */}
-          <div className="bg-white rounded-lg shadow-md p-4">
+          <div className="bg-white rounded-lg shadow-md p-4 transition-all duration-300 hover:shadow-xl">
             <h3 className="font-bold text-gray-700 mb-3">📊 Paragraph Balance</h3>
             <div className="space-y-2">
               <div className="flex items-center gap-2">
@@ -446,7 +447,7 @@ const LetterDashboard = () => {
           </div>
 
           {/* Transition Words */}
-          <div className="bg-white rounded-lg shadow-md p-4">
+          <div className="bg-white rounded-lg shadow-md p-4 transition-all duration-300 hover:shadow-xl">
             <h3 className="font-bold text-gray-700 mb-3">🔗 Transition Words</h3>
             <div className="space-y-2">
               {Object.entries(transitionWords).map(([category, words]) => (
@@ -467,7 +468,7 @@ const LetterDashboard = () => {
           </div>
 
           {/* Quick Checklist */}
-          <div className="bg-white rounded-lg shadow-md p-4">
+          <div className="bg-white rounded-lg shadow-md p-4 transition-all duration-300 hover:shadow-xl">
             <h3 className="font-bold text-gray-700 mb-3">✅ Quick Checklist</h3>
             <div className="space-y-2">
               {[
@@ -479,16 +480,24 @@ const LetterDashboard = () => {
                 "Professional closing",
                 "250-300 total words"
               ].map((item, idx) => (
-                <label key={idx} className="flex items-center gap-2 text-sm cursor-pointer">
-                  <input type="checkbox" className="w-4 h-4" />
-                  <span className="text-gray-600">{item}</span>
+                <label key={idx} className="flex items-center gap-2 text-sm cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors duration-200">
+                  <input
+                    type="checkbox"
+                    className="w-4 h-4 cursor-pointer transition-transform duration-200 hover:scale-110"
+                    checked={checkedItems[idx] || false}
+                    onChange={(e) => {
+                      setCheckedItems({...checkedItems, [idx]: e.target.checked});
+                    }}
+                  />
+                  <span className={`text-gray-600 transition-all duration-300 ${checkedItems[idx] ? 'line-through opacity-60' : ''}`}>{item}</span>
+                  {checkedItems[idx] && <span className="ml-auto text-green-500 animate-fadeIn">✓</span>}
                 </label>
               ))}
             </div>
           </div>
 
           {/* Optional Sentence Frames */}
-          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 transition-all duration-300 hover:shadow-lg">
             <div
               className="flex items-center justify-between cursor-pointer"
               onClick={() => setShowFrames(!showFrames)}
@@ -519,7 +528,7 @@ const LetterDashboard = () => {
           </div>
 
           {/* Tips */}
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 transition-all duration-300 hover:shadow-lg">
             <h3 className="font-bold text-blue-800 mb-2 flex items-center gap-2">
               <Info className="w-5 h-5" />
               Pro Tips

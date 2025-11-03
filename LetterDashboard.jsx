@@ -1,0 +1,517 @@
+import React, { useState } from 'react';
+import { ChevronDown, ChevronUp, Target, BarChart, Heart, Globe, AlertCircle, Check, FileText, Info } from 'lucide-react';
+
+const LetterDashboard = () => {
+  const [expandedSection, setExpandedSection] = useState(null);
+  const [selectedReason, setSelectedReason] = useState(null);
+  const [showFrames, setShowFrames] = useState(false);
+  const [hoveredSentence, setHoveredSentence] = useState(null);
+
+  const toggleSection = (section) => {
+    if (expandedSection === section) {
+      setExpandedSection(null);
+    } else {
+      setExpandedSection(section);
+      // Auto-scroll to the expanded section after a brief delay for the content to render
+      setTimeout(() => {
+        const element = document.getElementById(`paragraph-${section}`);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          // Add a bit of offset to account for any fixed headers
+          window.scrollBy(0, -20);
+        }
+      }, 100);
+    }
+  };
+
+  const paragraphs = [
+    {
+      id: 1,
+      title: "Paragraph 1: Introduction",
+      wordRange: "40-50 words",
+      sentences: "3 sentences",
+      color: "bg-blue-500",
+      lightColor: "bg-blue-50 border-blue-200",
+      icon: <FileText className="w-5 h-5" />,
+      content: {
+        purpose: "Introduce yourself and state your proposal clearly",
+        structure: [
+          {
+            num: 1,
+            text: "Introduce yourself: Include your name, grade, and school",
+            frame: [
+              "My name is ___ and I am a ___ grade student at ___.",
+              "I am ___, a student in ___ grade at ___."
+            ]
+          },
+          {
+            num: 2,
+            text: "State your purpose: Tell them exactly what food you want added",
+            frame: [
+              "I am writing to propose that our cafeteria add ___ to the lunch menu.",
+              "I would like to suggest adding ___ as a new cafeteria option."
+            ]
+          },
+          {
+            num: 3,
+            text: "Preview the benefit: Mention ONE main reason (save details for later)",
+            frame: [
+              "This would ___ [benefit] and ___ [another benefit].",
+              "Adding this food would help ___ while also ___."
+            ]
+          }
+        ],
+        tips: "Be direct and professional. No extra details yet!"
+      }
+    },
+    {
+      id: 2,
+      title: "Paragraph 2: Survey Evidence",
+      wordRange: "70-80 words",
+      sentences: "4-5 sentences",
+      color: "bg-green-500",
+      lightColor: "bg-green-50 border-green-200",
+      icon: <BarChart className="w-5 h-5" />,
+      content: {
+        purpose: "Use survey data to prove there's a problem",
+        structure: [
+          {
+            num: 1,
+            text: "Lead with your strongest statistic about the problem (food waste or dissatisfaction)",
+            frame: [
+              "According to our class survey, ___% of students...",
+              "Our recent survey revealed that ___ out of ___ students..."
+            ]
+          },
+          {
+            num: 2,
+            text: "Add another data point that supports your argument",
+            frame: [
+              "Additionally, ___% of students said they want...",
+              "Furthermore, the data shows that ___% of students..."
+            ]
+          },
+          {
+            num: 3,
+            text: "Connect the data to YOUR specific food proposal",
+            frame: [
+              "[Your food] would address this problem because...",
+              "By adding [your food], we could solve this issue since..."
+            ]
+          },
+          {
+            num: 4,
+            text: "Include one more statistic if you have room (optional)",
+            frame: [
+              "In fact, ___% of students specifically requested...",
+              "The survey also found that ___ students would..."
+            ]
+          }
+        ],
+        tips: "This is your LONGEST paragraph - pack it with data!"
+      }
+    },
+    {
+      id: 3,
+      title: "Paragraph 3: One Strong Supporting Reason",
+      wordRange: "70-80 words",
+      sentences: "4-5 sentences",
+      color: "bg-orange-500",
+      lightColor: "bg-orange-50 border-orange-200",
+      icon: <Target className="w-5 h-5" />,
+      content: {
+        purpose: "Choose ONE angle to develop fully",
+        options: [
+          {
+            type: "Practical/Easy",
+            icon: "⚙️",
+            text: "Focus on: How can it be made? What equipment do we have? Is it affordable? Do other schools do this? Can it be made in large batches?",
+            frame: [
+              "[Food] is practical for our cafeteria because...",
+              "Our cafeteria can easily make [food] since..."
+            ]
+          },
+          {
+            type: "Nutrition",
+            icon: "🥗",
+            text: "Focus on: What nutrients does it provide? How does it compare to current options? How will it help students? What are the health benefits?",
+            frame: [
+              "[Food] is healthier than current options because...",
+              "From a nutritional standpoint, [food] provides..."
+            ]
+          },
+          {
+            type: "Cultural",
+            icon: "🌎",
+            text: "Focus on: How many students share this culture? Why does representation matter? How does food connect to identity? What message does this send?",
+            frame: [
+              "[Food] represents the culture of many students because...",
+              "Serving [food] would show our diverse community that..."
+            ]
+          }
+        ],
+        tips: "Pick ONE angle only - don't try to cover everything!"
+      }
+    },
+    {
+      id: 4,
+      title: "Paragraph 4: Conclusion",
+      wordRange: "50-60 words",
+      sentences: "3 sentences",
+      color: "bg-purple-500",
+      lightColor: "bg-purple-50 border-purple-200",
+      icon: <Check className="w-5 h-5" />,
+      content: {
+        purpose: "Address concerns and close professionally",
+        structure: [
+          {
+            num: 1,
+            text: "Acknowledge ONE concern Chef might have (cost, time, allergies, equipment)",
+            frame: [
+              "I understand ___ might be a concern, but...",
+              "While ___ could be a challenge, we can..."
+            ]
+          },
+          {
+            num: 2,
+            text: "Return to your main argument using survey data",
+            frame: [
+              "Our survey clearly shows that students...",
+              "The data proves that our school community..."
+            ]
+          },
+          {
+            num: 3,
+            text: "Thank them professionally for considering your idea",
+            frame: [
+              "Thank you for considering this proposal to add ___ to our menu.",
+              "I appreciate your time in reviewing this suggestion for ___."
+            ]
+          }
+        ],
+        tips: "Keep it brief and professional - you're almost done!"
+      }
+    }
+  ];
+
+  const transitionWords = {
+    "Add Evidence": ["Additionally", "Furthermore", "Also", "Moreover"],
+    "Show Results": ["Therefore", "As a result", "Consequently", "This means"],
+    "Address Concerns": ["However", "Although", "Despite", "While"],
+    "Conclude": ["In conclusion", "Ultimately", "Finally", "In summary"]
+  };
+
+  return (
+    <div className="max-w-6xl mx-auto p-4 bg-gray-50 min-h-screen">
+      {/* Header */}
+      <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">
+          📝 Persuasive Letter Dashboard
+        </h1>
+        <div className="flex items-center gap-6 text-sm">
+          <div className="flex items-center gap-2">
+            <Target className="w-4 h-4 text-blue-600" />
+            <span className="font-semibold">Goal: 250-300 words total</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <FileText className="w-4 h-4 text-green-600" />
+            <span className="font-semibold">Format: 4 paragraphs + closing</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Dashboard Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Left Column - Paragraph Structure */}
+        <div className="lg:col-span-2 space-y-4">
+          {paragraphs.map((para) => (
+            <div key={para.id} id={`paragraph-${para.id}`} className={`${para.lightColor} border-2 rounded-lg overflow-visible relative`}>
+              {/* Paragraph Header */}
+              <div
+                className={`${para.color} text-white p-4 cursor-pointer flex items-center justify-between`}
+                onClick={() => toggleSection(para.id)}
+              >
+                <div className="flex items-center gap-3">
+                  {para.icon}
+                  <div>
+                    <h2 className="font-bold text-lg">{para.title}</h2>
+                    <div className="flex gap-4 text-sm opacity-90">
+                      <span>📏 {para.wordRange}</span>
+                      <span>✏️ {para.sentences}</span>
+                    </div>
+                  </div>
+                </div>
+                {expandedSection === para.id ? <ChevronUp /> : <ChevronDown />}
+              </div>
+
+              {/* Expanded Content */}
+              {expandedSection === para.id && (
+                <div className="p-4 space-y-4 overflow-visible relative">
+                  <div className="bg-white rounded p-3">
+                    <p className="font-semibold text-gray-700 mb-2">📎 Purpose:</p>
+                    <p className="text-gray-600">{para.content.purpose}</p>
+                  </div>
+
+                  {para.content.structure && (
+                    <div className="bg-white rounded p-3 overflow-visible">
+                      <div className="flex items-center gap-2 mb-3">
+                        <p className="font-semibold text-gray-700">📝 Sentence Structure:</p>
+                        <span className="text-xs text-gray-500 italic">(hover for help)</span>
+                      </div>
+                      <div className="space-y-3">
+                        {para.content.structure.map((sentence, sentenceIdx) => (
+                          <div key={sentence.num} className="relative">
+                            <div
+                              className="flex gap-2"
+                              onMouseEnter={() => sentence.frame && setHoveredSentence(`${para.id}-${sentence.num}`)}
+                              onMouseLeave={() => setHoveredSentence(null)}
+                            >
+                              <span className="bg-gray-200 text-gray-700 rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                                {sentence.num}
+                              </span>
+                              <p className="text-gray-600 cursor-help hover:text-gray-800 transition-colors flex-1">
+                                {sentence.text}
+                                {sentence.frame && (
+                                  <span className="ml-1 text-gray-400 hover:text-gray-600 transition-colors">
+                                    💡
+                                  </span>
+                                )}
+                              </p>
+                            </div>
+                            {sentence.frame && hoveredSentence === `${para.id}-${sentence.num}` && (
+                              <div
+                                className={`absolute z-50 w-96 p-3 bg-gray-900 text-white text-sm rounded-lg shadow-2xl ${
+                                  // For sentence 3 and 4, position above
+                                  sentenceIdx >= 2
+                                    ? 'bottom-full mb-2 left-8'
+                                    : 'top-full mt-2 left-8'
+                                }`}
+                                style={{
+                                  // Ensure tooltip stays within viewport
+                                  maxHeight: '300px',
+                                  overflowY: 'auto'
+                                }}
+                              >
+                                <div className={`absolute left-4 w-0 h-0 border-l-4 border-r-4 border-transparent ${
+                                  sentenceIdx >= 2
+                                    ? '-bottom-2 border-t-4 border-t-gray-900'
+                                    : '-top-2 border-b-4 border-b-gray-900'
+                                }`}></div>
+                                <p className="font-semibold mb-2 text-yellow-300">Choose a sentence starter:</p>
+                                {Array.isArray(sentence.frame) ? (
+                                  <div className="space-y-2">
+                                    {sentence.frame.map((option, idx) => (
+                                      <div key={idx} className="bg-gray-800 p-2 rounded">
+                                        <span className="text-yellow-200 font-bold mr-2">Option {idx + 1}:</span>
+                                        <span className="italic text-gray-100">{option}</span>
+                                      </div>
+                                    ))}
+                                  </div>
+                                ) : (
+                                  <p className="italic bg-gray-800 p-2 rounded text-gray-100">{sentence.frame}</p>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {para.content.options && (
+                    <div className="bg-white rounded p-3">
+                      <p className="font-semibold text-gray-700 mb-3">🎯 Choose ONE Angle:</p>
+                      <div className="space-y-3">
+                        {para.content.options.map((option, idx) => (
+                          <div
+                            key={idx}
+                            className={`border-2 rounded p-3 cursor-pointer transition-colors ${
+                              selectedReason === idx
+                                ? 'border-orange-500 bg-orange-50'
+                                : 'border-gray-200 hover:border-orange-300'
+                            }`}
+                            onClick={() => setSelectedReason(idx)}
+                          >
+                            <div className="font-semibold text-gray-700 mb-2">
+                              <span className="text-xl mr-2">{option.icon}</span>
+                              {option.type}
+                            </div>
+                            <p className="text-sm text-gray-600 mb-2">
+                              <strong>Think about:</strong> {option.text}
+                            </p>
+                            <div className="text-xs text-gray-500 italic bg-gray-50 p-2 rounded">
+                              <p className="font-semibold mb-1 not-italic">Sentence starters:</p>
+                              {Array.isArray(option.frame) ? (
+                                <div className="space-y-1">
+                                  {option.frame.map((starter, i) => (
+                                    <div key={i}>
+                                      <span className="text-orange-600 font-bold mr-1">•</span>
+                                      {starter}
+                                    </div>
+                                  ))}
+                                </div>
+                              ) : (
+                                <p>{option.frame}</p>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="bg-yellow-50 border border-yellow-200 rounded p-3 flex items-start gap-2">
+                    <AlertCircle className="w-5 h-5 text-yellow-600 mt-0.5" />
+                    <p className="text-sm text-gray-700">
+                      <strong>Remember:</strong> {para.content.tips}
+                    </p>
+                  </div>
+                </div>
+              )}
+            </div>
+          ))}
+
+          {/* Formal Closing */}
+          <div className="bg-gray-100 border-2 border-gray-300 rounded-lg p-4">
+            <h3 className="font-bold text-gray-700 mb-2">✉️ Formal Closing (not counted in word count)</h3>
+            <div className="bg-white rounded p-3 font-mono text-sm">
+              <p>Respectfully,</p>
+              <p className="mt-4">[Your signature]</p>
+              <p>[Your printed name]</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column - Tools */}
+        <div className="space-y-4">
+          {/* Visual Word Guide */}
+          <div className="bg-white rounded-lg shadow-md p-4">
+            <h3 className="font-bold text-gray-700 mb-3">📊 Paragraph Balance</h3>
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <span className="text-sm w-20">Intro:</span>
+                <div className="flex-1 bg-gray-200 rounded-full h-6 relative">
+                  <div className="bg-blue-500 h-full rounded-full" style={{width: '45%'}}></div>
+                  <span className="absolute inset-0 flex items-center justify-center text-xs font-semibold">45 words</span>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-sm w-20">Evidence:</span>
+                <div className="flex-1 bg-gray-200 rounded-full h-6 relative">
+                  <div className="bg-green-500 h-full rounded-full" style={{width: '75%'}}></div>
+                  <span className="absolute inset-0 flex items-center justify-center text-xs font-semibold">75 words</span>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-sm w-20">Support:</span>
+                <div className="flex-1 bg-gray-200 rounded-full h-6 relative">
+                  <div className="bg-orange-500 h-full rounded-full" style={{width: '75%'}}></div>
+                  <span className="absolute inset-0 flex items-center justify-center text-xs font-semibold">75 words</span>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-sm w-20">Conclude:</span>
+                <div className="flex-1 bg-gray-200 rounded-full h-6 relative">
+                  <div className="bg-purple-500 h-full rounded-full" style={{width: '55%'}}></div>
+                  <span className="absolute inset-0 flex items-center justify-center text-xs font-semibold">55 words</span>
+                </div>
+              </div>
+            </div>
+            <div className="mt-3 text-center font-bold text-green-600">
+              Total: 250 words ✓
+            </div>
+          </div>
+
+          {/* Transition Words */}
+          <div className="bg-white rounded-lg shadow-md p-4">
+            <h3 className="font-bold text-gray-700 mb-3">🔗 Transition Words</h3>
+            <div className="space-y-2">
+              {Object.entries(transitionWords).map(([category, words]) => (
+                <details key={category} className="cursor-pointer">
+                  <summary className="text-sm font-semibold text-gray-600 hover:text-gray-800">
+                    {category}
+                  </summary>
+                  <div className="mt-1 flex flex-wrap gap-1">
+                    {words.map((word) => (
+                      <span key={word} className="bg-gray-100 px-2 py-1 rounded text-xs">
+                        {word}
+                      </span>
+                    ))}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+
+          {/* Quick Checklist */}
+          <div className="bg-white rounded-lg shadow-md p-4">
+            <h3 className="font-bold text-gray-700 mb-3">✅ Quick Checklist</h3>
+            <div className="space-y-2">
+              {[
+                "Named yourself & school",
+                "Stated food proposal clearly",
+                "Used 2+ survey statistics",
+                "Chose ONE supporting angle",
+                "Addressed a concern",
+                "Professional closing",
+                "250-300 total words"
+              ].map((item, idx) => (
+                <label key={idx} className="flex items-center gap-2 text-sm cursor-pointer">
+                  <input type="checkbox" className="w-4 h-4" />
+                  <span className="text-gray-600">{item}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          {/* Optional Sentence Frames */}
+          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+            <div
+              className="flex items-center justify-between cursor-pointer"
+              onClick={() => setShowFrames(!showFrames)}
+            >
+              <h3 className="font-bold text-yellow-800">🏗️ Need Help Starting?</h3>
+              {showFrames ? <ChevronUp className="text-yellow-800" /> : <ChevronDown className="text-yellow-800" />}
+            </div>
+            {showFrames && (
+              <div className="mt-3 space-y-3 text-sm">
+                <div className="bg-white p-2 rounded">
+                  <p className="font-semibold text-gray-700 mb-1">Paragraph 1:</p>
+                  <p className="text-gray-600">My name is ___ and I am ___. I am writing to ___. This would ___.</p>
+                </div>
+                <div className="bg-white p-2 rounded">
+                  <p className="font-semibold text-gray-700 mb-1">Paragraph 2:</p>
+                  <p className="text-gray-600">According to our survey, ___% of students ___. Additionally, ___% ___. ___ would solve this because ___.</p>
+                </div>
+                <div className="bg-white p-2 rounded">
+                  <p className="font-semibold text-gray-700 mb-1">Paragraph 3:</p>
+                  <p className="text-gray-600">[Food] is [practical/healthy/cultural] because ___. It ___. Also, ___.</p>
+                </div>
+                <div className="bg-white p-2 rounded">
+                  <p className="font-semibold text-gray-700 mb-1">Paragraph 4:</p>
+                  <p className="text-gray-600">I understand ___ might be a concern, but ___. Our survey shows ___. Thank you for ___.</p>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Tips */}
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <h3 className="font-bold text-blue-800 mb-2 flex items-center gap-2">
+              <Info className="w-5 h-5" />
+              Pro Tips
+            </h3>
+            <ul className="text-sm text-blue-700 space-y-1">
+              <li>• Every word counts - no fluff!</li>
+              <li>• Use specific percentages, not "many"</li>
+              <li>• One complete idea per sentence</li>
+              <li>• Professional tone throughout</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default LetterDashboard;

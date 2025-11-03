@@ -296,14 +296,13 @@ const LetterDashboard = () => {
                             </div>
                             {sentence.frame && hoveredSentence === `${para.id}-${sentence.num}` && (
                               <div
-                                className={`absolute z-50 w-96 p-3 bg-gray-900 text-white text-sm rounded-lg shadow-2xl animate-fadeIn ${
+                                className={`absolute z-[9999] w-96 p-3 bg-gray-900 text-white text-sm rounded-lg shadow-2xl animate-fadeIn ${
                                   // For sentence 3 and 4, position above
                                   sentenceIdx >= 2
                                     ? 'bottom-full mb-2 left-8'
                                     : 'top-full mt-2 left-8'
                                 }`}
                                 style={{
-                                  // Ensure tooltip stays within viewport
                                   maxHeight: '300px',
                                   overflowY: 'auto'
                                 }}

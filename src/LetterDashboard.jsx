@@ -81,7 +81,8 @@ const LetterDashboard = () => {
             text: "Lead with your strongest statistic about the problem (food waste or dissatisfaction)",
             frame: [
               "According to our class survey, ___% of students...",
-              "Our recent survey revealed that ___ out of ___ students..."
+              "Our recent survey revealed that ___ out of ___ students...",
+              "The data shows that ___% of students..."
             ]
           },
           {
@@ -89,27 +90,34 @@ const LetterDashboard = () => {
             text: "Add another data point that supports your argument",
             frame: [
               "Additionally, ___% of students said they want...",
-              "Furthermore, the data shows that ___% of students..."
+              "Also, the data shows that ___% of students...",
+              "In fact, ___% of students..."
             ]
           },
           {
             num: 3,
             text: "Connect the data to YOUR specific food proposal",
             frame: [
-              "[Your food] would address this problem because...",
-              "By adding [your food], we could solve this issue since..."
+              "This means that [your food] would...",
+              "Because of this, [your food] would solve...",
+              "As a result, adding [your food] could..."
             ]
           },
           {
             num: 4,
             text: "Include one more statistic if you have room (optional)",
             frame: [
-              "In fact, ___% of students specifically requested...",
-              "The survey also found that ___ students would..."
+              "Another statistic shows that ___% of students...",
+              "Research indicates that ___% of students...",
+              "Our findings reveal that ___ students..."
             ]
           }
         ],
-        tips: "This is your LONGEST paragraph - pack it with data!"
+        tips: "This is your LONGEST paragraph - pack it with data!",
+        transitions: {
+          label: "🔗 Useful transitions for this paragraph:",
+          words: ["According to our survey", "The data shows", "Additionally", "Also", "In fact", "This means that", "Because of this", "As a result"]
+        }
       }
     },
     {
@@ -129,7 +137,8 @@ const LetterDashboard = () => {
             text: "Focus on: How can it be made? What equipment do we have? Is it affordable? Do other schools do this? Can it be made in large batches?",
             frame: [
               "[Food] is practical for our cafeteria because...",
-              "Our cafeteria can easily make [food] since..."
+              "Our cafeteria can easily make [food] since...",
+              "For example, [food] only requires..."
             ]
           },
           {
@@ -138,7 +147,8 @@ const LetterDashboard = () => {
             text: "Focus on: What nutrients does it provide? How does it compare to current options? How will it help students? What are the health benefits?",
             frame: [
               "[Food] is healthier than current options because...",
-              "From a nutritional standpoint, [food] provides..."
+              "From a nutritional standpoint, [food] provides...",
+              "Specifically, [food] contains..."
             ]
           },
           {
@@ -147,11 +157,16 @@ const LetterDashboard = () => {
             text: "Focus on: How many students share this culture? Why does representation matter? How does food connect to identity? What message does this send?",
             frame: [
               "[Food] represents the culture of many students because...",
-              "Serving [food] would show our diverse community that..."
+              "Serving [food] would show our diverse community that...",
+              "In particular, this food is important because..."
             ]
           }
         ],
-        tips: "Pick ONE angle only - don't try to cover everything!"
+        tips: "Pick ONE angle only - don't try to cover everything!",
+        transitions: {
+          label: "🔗 Useful transitions for giving examples:",
+          words: ["For example", "Specifically", "In particular", "This means that"]
+        }
       }
     },
     {
@@ -170,15 +185,17 @@ const LetterDashboard = () => {
             text: "Acknowledge ONE concern Chef might have (cost, time, allergies, equipment)",
             frame: [
               "I understand ___ might be a concern, but...",
-              "While ___ could be a challenge, we can..."
+              "While ___ could be a challenge, we can...",
+              "Although ___ is important, ..."
             ]
           },
           {
             num: 2,
             text: "Return to your main argument using survey data",
             frame: [
-              "Our survey clearly shows that students...",
-              "The data proves that our school community..."
+              "However, our survey clearly shows that students...",
+              "Despite this, the data proves that our school community...",
+              "Even so, ___% of students want..."
             ]
           },
           {
@@ -186,21 +203,19 @@ const LetterDashboard = () => {
             text: "Thank them professionally for considering your idea",
             frame: [
               "Thank you for considering this proposal to add ___ to our menu.",
-              "I appreciate your time in reviewing this suggestion for ___."
+              "I appreciate your time in reviewing this suggestion for ___.",
+              "In conclusion, I hope you will consider adding ___."
             ]
           }
         ],
-        tips: "Keep it brief and professional - you're almost done!"
+        tips: "Keep it brief and professional - you're almost done!",
+        transitions: {
+          label: "🔗 Useful transitions for addressing concerns:",
+          words: ["I understand", "Although", "While", "However", "Despite this", "Even so", "Thank you for", "In conclusion"]
+        }
       }
     }
   ];
-
-  const transitionWords = {
-    "Add Evidence": ["Additionally", "Furthermore", "Also", "Moreover"],
-    "Show Results": ["Therefore", "As a result", "Consequently", "This means"],
-    "Address Concerns": ["However", "Although", "Despite", "While"],
-    "Conclude": ["In conclusion", "Ultimately", "Finally", "In summary"]
-  };
 
   return (
     <div className="max-w-6xl mx-auto p-4 bg-gray-50 min-h-screen">
@@ -361,6 +376,19 @@ const LetterDashboard = () => {
                     </div>
                   )}
 
+                  {para.content.transitions && (
+                    <div className="bg-blue-50 border border-blue-200 rounded p-3">
+                      <p className="font-semibold text-blue-800 mb-2 text-sm">{para.content.transitions.label}</p>
+                      <div className="flex flex-wrap gap-2">
+                        {para.content.transitions.words.map((word, idx) => (
+                          <span key={idx} className="bg-white px-3 py-1 rounded-full text-xs font-medium text-blue-700 border border-blue-200">
+                            {word}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
                   <div className="bg-yellow-50 border border-yellow-200 rounded p-3 flex items-start gap-2">
                     <AlertCircle className="w-5 h-5 text-yellow-600 mt-0.5" />
                     <p className="text-sm text-gray-700">
@@ -443,27 +471,6 @@ const LetterDashboard = () => {
             </div>
             <div className="mt-3 text-center font-bold text-green-600">
               Total: 250 words ✓
-            </div>
-          </div>
-
-          {/* Transition Words */}
-          <div className="bg-white rounded-lg shadow-md p-4 transition-all duration-300 hover:shadow-xl">
-            <h3 className="font-bold text-gray-700 mb-3">🔗 Transition Words</h3>
-            <div className="space-y-2">
-              {Object.entries(transitionWords).map(([category, words]) => (
-                <details key={category} className="cursor-pointer">
-                  <summary className="text-sm font-semibold text-gray-600 hover:text-gray-800">
-                    {category}
-                  </summary>
-                  <div className="mt-1 flex flex-wrap gap-1">
-                    {words.map((word) => (
-                      <span key={word} className="bg-gray-100 px-2 py-1 rounded text-xs">
-                        {word}
-                      </span>
-                    ))}
-                  </div>
-                </details>
-              ))}
             </div>
           </div>
 

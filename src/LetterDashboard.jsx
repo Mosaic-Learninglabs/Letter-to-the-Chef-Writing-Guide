@@ -374,26 +374,34 @@ const LetterDashboard = () => {
           {/* Formal Closing */}
           <div className="bg-teal-50 border-2 border-teal-200 rounded-lg overflow-hidden">
             {/* Header */}
-            <div className="bg-teal-400 text-white p-4 flex items-center gap-3">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <div>
-                <h3 className="font-bold text-lg">Formal Closing</h3>
-                <p className="text-sm opacity-90">(not counted in word count)</p>
+            <div
+              className="bg-teal-400 text-white p-4 cursor-pointer flex items-center justify-between"
+              onClick={() => toggleSection('closing')}
+            >
+              <div className="flex items-center gap-3">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <div>
+                  <h3 className="font-bold text-lg">Formal Closing</h3>
+                  <p className="text-sm opacity-90">(not counted in word count)</p>
+                </div>
               </div>
+              {expandedSection === 'closing' ? <ChevronUp /> : <ChevronDown />}
             </div>
             {/* Content */}
-            <div className="p-4">
-              <div className="bg-white rounded p-4 space-y-3">
-                <p className="text-gray-700">Respectfully,</p>
-                <div className="pt-4 pb-2">
-                  <div className="border-b-2 border-gray-300 w-48"></div>
-                  <p className="text-sm text-gray-500 italic mt-1">(Your signature)</p>
+            {expandedSection === 'closing' && (
+              <div className="p-4">
+                <div className="bg-white rounded p-4 space-y-3">
+                  <p className="text-gray-700">Respectfully,</p>
+                  <div className="pt-4 pb-2">
+                    <div className="border-b-2 border-gray-300 w-48"></div>
+                    <p className="text-sm text-gray-500 italic mt-1">(Your signature)</p>
+                  </div>
+                  <p className="text-gray-700 font-medium">Your Name Here</p>
                 </div>
-                <p className="text-gray-700 font-medium">Your Name Here</p>
               </div>
-            </div>
+            )}
           </div>
         </div>
 

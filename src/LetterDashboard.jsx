@@ -471,11 +471,11 @@ const LetterDashboard = () => {
             <h3 className="font-bold text-gray-700 mb-3">✅ Quick Checklist</h3>
             <div className="space-y-2">
               {[
-                "Named yourself & school",
-                "Stated food proposal clearly",
-                "Used 2+ survey statistics",
-                "Chose ONE supporting angle",
-                "Addressed a concern",
+                "Greeting with your name & school",
+                "State your food proposal clearly",
+                "Include 1 survey statistic",
+                "Include 1 strong supporting reason with evidence (nutrition, practical, or cultural)",
+                "Address a concern with evidence",
                 "Professional closing",
                 "250-300 total words"
               ].map((item, idx) => (
